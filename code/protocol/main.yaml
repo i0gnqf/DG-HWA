@@ -1,0 +1,34 @@
+scan:
+  shape: [96, 96, 64]
+  spacing: [0.8, 0.8, 1.0]
+  patch: [4, 4, 2]
+  stages: [2, 2, 6, 2]
+  widths: [48, 96, 192, 384]
+  heads: [3, 6, 6, 12]
+  windows: [[4, 4, 4], [4, 4, 4], [4, 4, 4], [3, 3, 4]]
+optimization:
+  epochs: 80
+  batch: 8
+  lr: 0.0001
+  decay: 0.05
+  seeds: [11, 23, 37, 53, 71]
+  folds: 5
+  world_size: 1
+objectives:
+  centre: 0.10
+  style: 0.20
+  consistency: 0.05
+  probability: 0.5
+  beta: 0.1
+analysis:
+  sensitivity: 0.90
+  replicates: 1000
+  bins: 10
+engineering:
+  expansion: 9
+  jitter: 0.05
+  precision: fp32
+  device: cuda
+  workers: 0
+  split_seed: 11
+  augmentation: true

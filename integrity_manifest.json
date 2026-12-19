@@ -1,0 +1,222 @@
+{
+  "project": "Estimating abdominal aortic aneurysm wall instability using domain-generalizable hierarchical windowed attention",
+  "status": "PARTIALLY_VERIFIED",
+  "algorithm": "SHA-256",
+  "scope": "All project files except this manifest. File names are relative to the project root.",
+  "source": {
+    "modules": 33,
+    "unreachable": [],
+    "empty": [],
+    "repeated_bodies": [],
+    "comments": 0,
+    "active": 5245,
+    "substantive": 4977
+  },
+  "count_rule": "Active lines contain non-whitespace characters. Substantive lines contain at least one letter or digit. The counts cover Python modules under code/wall_attention.",
+  "files": {
+    "LICENSE": {
+      "bytes": 1134,
+      "sha256": "024b987596866655b0b1cf79f8d197e8c31ed08597e26314564c3d3474d3222d"
+    },
+    "README.md": {
+      "bytes": 3585,
+      "sha256": "a538ca2a4463789f5e82f33a0b4c422a3dce63655dbb88041e203374cb0da0cc"
+    },
+    "claim_to_code.json": {
+      "bytes": 31683,
+      "sha256": "08752224080ea9d25b95bca82e7c2ae1c82b1703f77cee36200e71f2855b2c9e"
+    },
+    "code/.gitignore": {
+      "bytes": 131,
+      "sha256": "8a1b93bbfb278a0a069ab81d4a143ed9ba42e66e2e36b8e27c6d23c097a7e31f"
+    },
+    "code/.pre-commit-config.yaml": {
+      "bytes": 352,
+      "sha256": "9212ed6df3e262b952b0a013ec9c08934aedb02c201cbb8d19b40526ce498fdc"
+    },
+    "code/Dockerfile": {
+      "bytes": 338,
+      "sha256": "6631b318a7dbb51fc1ea06d093cb40fdd4168b1373623befb7dc3154374bafda"
+    },
+    "code/environment.yml": {
+      "bytes": 120,
+      "sha256": "63fee3c0d15a74b3ff0c1fcdaf4a8a63ebbd638335157597026af2654c1dc852"
+    },
+    "code/protocol/comparisons.yaml": {
+      "bytes": 537,
+      "sha256": "ccf2dcd96f262403d5bef465391e860e7319d9b76c76685e43722438303717ea"
+    },
+    "code/protocol/main.yaml": {
+      "bytes": 606,
+      "sha256": "8a63f8d70e51ceda521b979679a4680294addc24d31e06e22b10ca27f502b00e"
+    },
+    "code/protocol/reported_cohorts.json": {
+      "bytes": 2001,
+      "sha256": "1a3a4f691239823e4fcc926f8dc427a5fb5f4042da89a6ce1a27af97c2f034c1"
+    },
+    "code/pyproject.toml": {
+      "bytes": 328,
+      "sha256": "4c9d45c76f2d6ff87b462a8e25f09069b2ade2412202e88a72b3d85d33cf4103"
+    },
+    "code/requirements.txt": {
+      "bytes": 195,
+      "sha256": "c8b07fb5a07cb9f052feb34185ee224667eb84e995a6de2fe1c2958049a1a8dc"
+    },
+    "code/wall_attention/__init__.py": {
+      "bytes": 123,
+      "sha256": "2c335529ba31a4cd600cee93630f05049f25a6958727a3b44db6bf39f70b1fd1"
+    },
+    "code/wall_attention/__main__.py": {
+      "bytes": 7497,
+      "sha256": "7b8c9984cc24efff76ba9c5a6dc3fdfa88dc64ceb8832327a8420eca5505bb4d"
+    },
+    "code/wall_attention/ablation.py": {
+      "bytes": 6123,
+      "sha256": "093c072c2f0a9edb042b03442293f1df766b3c571229c51aca050f198a8ada90"
+    },
+    "code/wall_attention/alternatives.py": {
+      "bytes": 5292,
+      "sha256": "cf43fa3b510b2567e589b49990a5a9e0e93688db9f34e03b7d0b92feb875b9a3"
+    },
+    "code/wall_attention/ancillary.py": {
+      "bytes": 5197,
+      "sha256": "d69416f379465d445564e8d426a237b611320105d1ed75a0a097e02889c3e4ef"
+    },
+    "code/wall_attention/audit.py": {
+      "bytes": 7976,
+      "sha256": "06b3b520dbedbd499eaf151299d95a129e3bead42339412f424dfe2438afd822"
+    },
+    "code/wall_attention/calibration.py": {
+      "bytes": 5619,
+      "sha256": "88fbda98332a9da6d7c17b40f47b68a04641f92a2a30ea3213433e115008afbe"
+    },
+    "code/wall_attention/capacity.py": {
+      "bytes": 5140,
+      "sha256": "8d2d99915e3e0c158137bec899911d2c691ca71f312a53aa29da91ef4858d6d3"
+    },
+    "code/wall_attention/cohorts.py": {
+      "bytes": 8446,
+      "sha256": "dc657cc1e55cdea65639f30c1118e3d037a06eb1834207455cc65f61e1aea882"
+    },
+    "code/wall_attention/consortium.py": {
+      "bytes": 13436,
+      "sha256": "c86fedd18ab68088642f32d2cf99e597d70c7baa8c9062e31c56c6537c122dc0"
+    },
+    "code/wall_attention/evidence.py": {
+      "bytes": 5693,
+      "sha256": "cb338c69b8a25ff130e2e1e7515f83ddeeb2c72e34f3afaa65f142469cb25936"
+    },
+    "code/wall_attention/experiment.py": {
+      "bytes": 12512,
+      "sha256": "f6dba9779d1cf949537c6f70c65f50ff7b1bbb2684cd6d439fbc3431f6ae9fd6"
+    },
+    "code/wall_attention/figures.py": {
+      "bytes": 10862,
+      "sha256": "c8ed6efd78401e8893210b9b3b14023413828fe779f56d06301e9cc8b36d53bc"
+    },
+    "code/wall_attention/geometry.py": {
+      "bytes": 9221,
+      "sha256": "742fbce8bc7204125fbf11aa8843dd6d33701a134bc427cfed0bad5f48d67811"
+    },
+    "code/wall_attention/image_files.py": {
+      "bytes": 4192,
+      "sha256": "d34d38853976f9700e1f9bcd03ee6423aa8ea7822c6f9b0b9c2ba3c78dca88cf"
+    },
+    "code/wall_attention/intake.py": {
+      "bytes": 9404,
+      "sha256": "82af38c28bbdc2f4adedf9b9f1ed6211ac5b483d79f442c23ef7e976970c61ef"
+    },
+    "code/wall_attention/measures.py": {
+      "bytes": 7696,
+      "sha256": "f2624231fbf7412fbea6bcd51597680214200736f1f2b92567821a653802b39b"
+    },
+    "code/wall_attention/monitor.py": {
+      "bytes": 10235,
+      "sha256": "7efc95ee4d5626fd1102eafbeadfa36bce072b3fa96ea461e9e8cefc45543978"
+    },
+    "code/wall_attention/network.py": {
+      "bytes": 4081,
+      "sha256": "dbffa7daf0496d3a16da3a4dacb677575e314b060c8339578ce51cd611dd98e8"
+    },
+    "code/wall_attention/objective.py": {
+      "bytes": 2500,
+      "sha256": "7b9e53d14e5ea01a996de5968c934596da65131f7f0adc54dc7b6f9a2f3adf72"
+    },
+    "code/wall_attention/preflight.py": {
+      "bytes": 5486,
+      "sha256": "2d780b26a15fafb967e33f0c678072dc042b53428a3c2716a2bf2c52faabb76a"
+    },
+    "code/wall_attention/radiomics.py": {
+      "bytes": 5078,
+      "sha256": "ec7bbd761ec4d7008cf98596183c6d6814a738729ebf20056f4034ab2efdcd35"
+    },
+    "code/wall_attention/registry.py": {
+      "bytes": 8404,
+      "sha256": "aaaede75d760a16374814b5aecc9fe78d811886649482d5d9a8435122b963178"
+    },
+    "code/wall_attention/schematics.py": {
+      "bytes": 7190,
+      "sha256": "93d1a4ae0f815c6e524df338358bb5cb25f53e568ab5dcd8f20232dace3f0b59"
+    },
+    "code/wall_attention/segmentation.py": {
+      "bytes": 4811,
+      "sha256": "85f9acb7f0a950b67b53fb1f5c4be0f41e2f3809c786a06455bf8b582b88ae84"
+    },
+    "code/wall_attention/settings.py": {
+      "bytes": 5674,
+      "sha256": "e2b18a0116baf0a6809bebf33339dbb5d2d77d3b0df7b086842fb940bac06000"
+    },
+    "code/wall_attention/spatial.py": {
+      "bytes": 4099,
+      "sha256": "6b1404fe5b0293af6f8733e3c3eccd9b7e818b965660f0ac4a150288c6c3270a"
+    },
+    "code/wall_attention/storage.py": {
+      "bytes": 1473,
+      "sha256": "e52ffa1e1dc1d417bd3b96d4fd516ac655ca55695cd8a73f2c57fc0a99ab371a"
+    },
+    "code/wall_attention/tabulate.py": {
+      "bytes": 8428,
+      "sha256": "e44a73bf3f523812b4a3d93349f6b788fd2ca386ed7ac3a2c0381f7be0a7e0cd"
+    },
+    "code/wall_attention/timeline.py": {
+      "bytes": 5722,
+      "sha256": "d0da7cdf484f7e73cafee37439974c3c15f20ab989f7778f08f900942fd4c39a"
+    },
+    "code/wall_attention/training.py": {
+      "bytes": 11063,
+      "sha256": "233c9798528ac3bd96ae4299a0fe15199c4409e563f024695b9dac869de714a3"
+    },
+    "code/wall_attention/volumes.py": {
+      "bytes": 8518,
+      "sha256": "57d9e0b742952e2f02e5003ce2298fd58e8da0b38a97266c05b345f70a5d26e0"
+    },
+    "code/wall_attention/windows.py": {
+      "bytes": 6282,
+      "sha256": "24941a8b0a82d508eba0b93fdfa683eb7f301d7b43bd413a973c8002052e81cf"
+    },
+    "dataset_urls.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/decisions.txt": {
+      "bytes": 8272,
+      "sha256": "f267c95f9d9e360dece20bd819433403f12c8010ce901908cdc36d5c16bb5d9a"
+    },
+    "evidence/model_counts.json": {
+      "bytes": 24939,
+      "sha256": "c7a408e1083c79ec491909a2cfe274004fe6b9fd79fa419d1b897edfef384911"
+    },
+    "evidence/records.txt": {
+      "bytes": 8369,
+      "sha256": "8fb1d11391f4f434a7fb9cb4d00fc5b5bac46800a16f615ac2d411bb6fdc0dde"
+    },
+    "evidence/study.json": {
+      "bytes": 943,
+      "sha256": "4ea17c45e13e9e2dacbcdaf90ff8bcfe13d93e1e5587a7eac7d41e0201109cd4"
+    },
+    "verification_report.json": {
+      "bytes": 6013,
+      "sha256": "d028dd5fb55761395da58fa73312d12ad8740ecc1bace628c6c96a141d70758b"
+    }
+  }
+}

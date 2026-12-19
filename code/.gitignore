@@ -1,0 +1,16 @@
+__pycache__/
+.*_cache/
+*.pt
+*.npz
+*.npy
+runs/
+records/
+prepared/
+derived/
+cohort-audit/
+*.nii
+*.nii.gz
+*.dcm
+.env
+.env.*
+.DS_Store

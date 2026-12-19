@@ -1,0 +1,15 @@
+triphasic: {}
+native: {phases: [native]}
+arterial: {phases: [arterial]}
+paired: {phases: [arterial, delayed]}
+no_dg: {terms: []}
+centre_only: {terms: [centre]}
+style_only: {terms: [style]}
+consistency_only: {terms: [consistency]}
+without_centre: {terms: [style, consistency]}
+without_style: {terms: [centre, consistency]}
+without_consistency: {terms: [centre, style]}
+global_volume: {encoder: global, terms: []}
+slice_hierarchy: {encoder: slice, terms: []}
+resnet50: {encoder: residual, terms: []}
+radiomics: {encoder: trees, terms: []}

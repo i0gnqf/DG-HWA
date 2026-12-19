@@ -1,0 +1,20 @@
+{
+  "project": "Estimating abdominal aortic aneurysm wall instability using domain-generalizable hierarchical windowed attention",
+  "source": {
+    "format": "Submitted manuscript",
+    "pages": 22,
+    "sha256": "c33df3cb94cfdf956a52d8b3f8470d72629276360e075f238064e77bb1c8b758"
+  },
+  "population": "Adults with infrarenal abdominal aortic aneurysms of at least 30 mm.",
+  "index": "First eligible triphasic CTA per patient.",
+  "endpoint": "Adjudicated 12-month composite of rupture, new instability signs on CTA or rapid expansion.",
+  "cohort_reference": "Figure 1, Tables 1 and 5, sections 2.1 and 4.1",
+  "aggregate_data": "code/protocol/reported_cohorts.json",
+  "data_access": "The manuscript describes a consortium data-use agreement for access to study records. No participant data are distributed here.",
+  "method_reference": "Figure 2 and sections 4.2 to 4.8",
+  "supplementary_references": [
+    "S1",
+    "S4",
+    "S6"
+  ]
+}

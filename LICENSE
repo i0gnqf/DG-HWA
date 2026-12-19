@@ -1,0 +1,7 @@
+Rights and source notice
+
+The DG-HWA manuscript describes an open-source release without specifying the licence for the companion package. No specific redistribution grant for that package or the clinical records can be inferred here. Rights in the manuscript, records and separately installed software remain with their respective holders. No third-party source files, model weights or participant data are bundled.
+
+Method sources in the manuscript include Swin Transformer (ICCV 2021, reference 16), Swin UNETR (reference 17), attention flow (reference 18), domain adversarial learning (reference 19), MixStyle (ICLR 2021, reference 20) and nnU-Net (Nature Methods 2021, reference 41). The optional nnU-Net training interface follows the public nnU-Net v2.6.2 pretraining and fine-tuning documentation. The original Swin Transformer and MixStyle project materials served as method references. No third-party implementation was copied.
+
+PyTorch and the numerical libraries are separate dependencies. Their own distributions carry their copyright notices and licence terms. No rights to the controlled clinical dataset are conveyed.

@@ -1,0 +1,157 @@
+{
+  "project": "Estimating abdominal aortic aneurysm wall instability using domain-generalizable hierarchical windowed attention",
+  "status": "PARTIALLY_VERIFIED",
+  "source_sha256": "c33df3cb94cfdf956a52d8b3f8470d72629276360e075f238064e77bb1c8b758",
+  "evidence_scope": "Source correspondence, published aggregates and software behaviour. The consortium cohort was unavailable. No clinical performance estimates were obtained.",
+  "checks": [
+    {
+      "check": "Manuscript coverage",
+      "status": "PASS",
+      "evidence": {
+        "locations": "Figures 1–5, Tables 1–5 and sections 4.1–4.8",
+        "claims": 42,
+        "source_references": 109,
+        "mapping": "claim_to_code.json"
+      }
+    },
+    {
+      "check": "Original supplementary tables and companion software",
+      "status": "BLOCKED",
+      "evidence": "The available source cites S1, S4 and S6. The supplementary files and companion package were unavailable."
+    },
+    {
+      "check": "Published aggregate extraction",
+      "status": "PASS",
+      "evidence": {
+        "source": "Table 1, section 2.1 and Table 5, pages 4 and 11",
+        "fields": 71,
+        "detail": "Two independent readings of the tables agreed. For each cohort the count of new signs equals total events minus ruptures and expansions. The age and diameter summaries come from Table 1.",
+        "file": "code/protocol/reported_cohorts.json",
+        "sha256": "1a3a4f691239823e4fcc926f8dc427a5fb5f4042da89a6ce1a27af97c2f034c1"
+      }
+    },
+    {
+      "check": "Cohort totals and eligibility",
+      "status": "PASS",
+      "evidence": "Diameter groups sum to each cohort size. The site counts, scored population and mutually exclusive exclusions account for all 1,348 prospectively screened patients."
+    },
+    {
+      "check": "Input specification and documentation",
+      "status": "PASS",
+      "evidence": "The schema command exported the three CSV field lists. The documented exam header agrees with the export. The four study commands in README.md parse successfully. Relative links, cohort counts and encoder grid sizes agree with the referenced files."
+    },
+    {
+      "check": "Parameter inventory",
+      "status": "PASS",
+      "evidence": {
+        "configurations": 15,
+        "file": "evidence/model_counts.json",
+        "sha256": "c7a408e1083c79ec491909a2cfe274004fe6b9fd79fa419d1b897edfef384911",
+        "method": "Direct module enumeration and independent formulae for window encoders. The repeated inventory matches byte for byte."
+      }
+    },
+    {
+      "check": "Primary parameter count",
+      "status": "PASS",
+      "evidence": {
+        "table_3_millions": 12.8,
+        "measured": 12820053,
+        "qualification": "A feed-forward expansion of nine is an engineering choice."
+      }
+    },
+    {
+      "check": "Table 3 comparator and phase parameter agreement",
+      "status": "FAIL",
+      "evidence": {
+        "paired": {
+          "table_3_millions": 10.4,
+          "measured": 12818517
+        },
+        "global_volume": {
+          "table_3_millions": 31.4,
+          "measured": 32902145
+        },
+        "slice_hierarchy": {
+          "table_3_millions": 9.6,
+          "measured": 9129919
+        }
+      }
+    },
+    {
+      "check": "Style objective definition",
+      "status": "BLOCKED",
+      "evidence": "The perturbation distribution and coefficient are specified. The scalar loss is unspecified. Averaging label loss over two views is an engineering default."
+    },
+    {
+      "check": "Training-centre contrast",
+      "status": "BLOCKED",
+      "evidence": "Only Site A contributes data to training. The centre label is constant. External cases are reserved for assessment."
+    },
+    {
+      "check": "Earlier execution of the training operators",
+      "status": "PASS",
+      "evidence": {
+        "scope": "Prior software check only. No patient records were used. This check was not repeated for this revision.",
+        "operations": [
+          "Read input arrays from disk",
+          "Forward pass and loss calculation",
+          "Backpropagation",
+          "AdamW update",
+          "Save and restore model state"
+        ],
+        "parameters": 12820053,
+        "parameter_change_observed": true,
+        "restored_weights_equal": true
+      }
+    },
+    {
+      "check": "Source checks",
+      "status": "PASS",
+      "evidence": {
+        "checks": [
+          "ruff check .",
+          "mypy --strict wall_attention",
+          "isort --check-only .",
+          "black --check ."
+        ],
+        "modules": 33,
+        "repeated_ten_line_blocks": 0
+      }
+    },
+    {
+      "check": "Consortium file compatibility",
+      "status": "BLOCKED",
+      "evidence": "The original export and field dictionary are unavailable. CSV, NIfTI and NPZ are local interchange choices."
+    },
+    {
+      "check": "Dataset links",
+      "status": "BLOCKED",
+      "evidence": "The manuscript provides no public study endpoint or named segmentation benchmark. No dataset URLs were retained."
+    },
+    {
+      "check": "Clinical training and assessment",
+      "status": "BLOCKED",
+      "evidence": "Access requires a data-use agreement. No authorised patient records, labels, images or historical review logs were available."
+    },
+    {
+      "check": "Segmentation training and fine-tuning",
+      "status": "BLOCKED",
+      "evidence": "The development masks and reviewed subset were unavailable."
+    },
+    {
+      "check": "A100 training and latency",
+      "status": "NOT_RUN",
+      "evidence": "The 80-epoch schedule and hardware timing require the study data and compute allocation."
+    },
+    {
+      "check": "Distributed and mixed-precision training",
+      "status": "NOT_RUN",
+      "evidence": "The study protocol uses a single device. The optional execution modes were outside the scope of the checks."
+    },
+    {
+      "check": "Container build",
+      "status": "BLOCKED",
+      "evidence": "The Docker command was unavailable."
+    }
+  ]
+}

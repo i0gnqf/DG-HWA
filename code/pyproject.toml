@@ -1,0 +1,18 @@
+[tool.black]
+line-length = 96
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 96
+
+[tool.ruff]
+line-length = 96
+target-version = "py312"
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+[[tool.mypy.overrides]]
+module = ["scipy.*", "sklearn.*", "pandas.*", "matplotlib.*"]
+ignore_missing_imports = true

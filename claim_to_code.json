@@ -1,0 +1,1004 @@
+{
+  "project": "Estimating abdominal aortic aneurysm wall instability using domain-generalizable hierarchical windowed attention",
+  "source_sha256": "c33df3cb94cfdf956a52d8b3f8470d72629276360e075f238064e77bb1c8b758",
+  "numbered_equations": 0,
+  "numbered_algorithms": 0,
+  "configurations": [
+    "code/protocol/main.yaml",
+    "code/protocol/comparisons.yaml",
+    "code/protocol/reported_cohorts.json"
+  ],
+  "scope": "Manuscript locations and source definitions. The method notes in evidence/decisions.txt distinguish protocol settings from engineering choices.",
+  "claims": [
+    {
+      "id": "CTA-01",
+      "location": "§§2.1,4.1 · Fig. 1 · Table 1",
+      "statement": "First qualifying examination, adult infrarenal AAA ≥30 mm, follow-up and exclusions. Keep screening denominators.",
+      "targets": [
+        {
+          "file": "code/wall_attention/registry.py",
+          "symbol": "index_exams",
+          "first": 103,
+          "last": 132
+        },
+        {
+          "file": "code/wall_attention/cohorts.py",
+          "symbol": "baseline",
+          "first": 35,
+          "last": 58
+        }
+      ],
+      "qualification": "Retrospective period 2016–2023. Surveillance March 2024–May 2025. Definitions apply to labelled inputs only."
+    },
+    {
+      "id": "CTA-02",
+      "location": "§4.2 · S1",
+      "statement": "First event time and mutually exclusive diagnosis priority. Elective repair and other death censoring.",
+      "targets": [
+        {
+          "file": "code/wall_attention/registry.py",
+          "symbol": "endpoint",
+          "first": 175,
+          "last": 202
+        },
+        {
+          "file": "code/wall_attention/registry.py",
+          "symbol": "agreement",
+          "first": 215,
+          "last": 226
+        }
+      ],
+      "qualification": "S1 absent. Main text governs."
+    },
+    {
+      "id": "CTA-03",
+      "location": "§4.3 · S6",
+      "statement": "Development-site 3D nnU-Net training and QC fine-tuning. Mask overlap.",
+      "targets": [
+        {
+          "file": "code/wall_attention/segmentation.py",
+          "symbol": "fit_masks",
+          "first": 129,
+          "last": 138
+        },
+        {
+          "file": "code/wall_attention/segmentation.py",
+          "symbol": "overlap",
+          "first": 22,
+          "last": 38
+        }
+      ],
+      "qualification": "Segmentation requires authorised development images and masks, including the reviewed subset."
+    },
+    {
+      "id": "CTA-04",
+      "location": "§4.3",
+      "statement": "Rigid then affine alignment in physical space, body percentiles, sac crop, motion and mask QC.",
+      "targets": [
+        {
+          "file": "code/wall_attention/geometry.py",
+          "symbol": "align",
+          "first": 120,
+          "last": 182
+        },
+        {
+          "file": "code/wall_attention/geometry.py",
+          "symbol": "prepare",
+          "first": 212,
+          "last": 237
+        }
+      ],
+      "qualification": "Arterial mutual information registration is an engineering choice."
+    },
+    {
+      "id": "CTA-05",
+      "location": "Fig. 2 · §4.4",
+      "statement": "Triphasic patch convolution, stages, heads, alternating shifts, merging.",
+      "targets": [
+        {
+          "file": "code/wall_attention/network.py",
+          "symbol": "WallEncoder",
+          "first": 55,
+          "last": 111
+        },
+        {
+          "file": "code/wall_attention/windows.py",
+          "symbol": "Layout",
+          "first": 24,
+          "last": 69
+        },
+        {
+          "file": "code/wall_attention/windows.py",
+          "symbol": "LocalBlock",
+          "first": 91,
+          "last": 132
+        }
+      ],
+      "qualification": "Relative offsets, MLP expansion and shift sizes are engineering choices."
+    },
+    {
+      "id": "CTA-06",
+      "location": "§4.4 · ref.18",
+      "statement": "Attention pooling and product of normalized matrices across resolution changes.",
+      "targets": [
+        {
+          "file": "code/wall_attention/network.py",
+          "symbol": "WindowPool",
+          "first": 38,
+          "last": 52
+        },
+        {
+          "file": "code/wall_attention/network.py",
+          "symbol": "rollout",
+          "first": 26,
+          "last": 35
+        }
+      ],
+      "qualification": "Residual weighting and equal mass at merges are assumptions."
+    },
+    {
+      "id": "CTA-07",
+      "location": "§4.5",
+      "statement": "Two-layer centre classifier and unit gradient reversal.",
+      "targets": [
+        {
+          "file": "code/wall_attention/network.py",
+          "symbol": "reverse_gradient",
+          "first": 22,
+          "last": 23
+        },
+        {
+          "file": "code/wall_attention/network.py",
+          "symbol": "WallEncoder",
+          "first": 55,
+          "last": 111
+        }
+      ],
+      "qualification": "Constant A label prevents meaningful discrimination of training sites."
+    },
+    {
+      "id": "CTA-08",
+      "location": "§4.5 · Fig. 2",
+      "statement": "Half-window MixStyle with probability 0.5 and Beta(0.1,0.1). Flips, rotations, local jitter.",
+      "targets": [
+        {
+          "file": "code/wall_attention/windows.py",
+          "symbol": "mix_statistics",
+          "first": 72,
+          "last": 88
+        },
+        {
+          "file": "code/wall_attention/volumes.py",
+          "symbol": "augment",
+          "first": 183,
+          "last": 195
+        }
+      ],
+      "qualification": "First-stage application and jitter scale are engineering choices."
+    },
+    {
+      "id": "CTA-09",
+      "location": "§4.5 · unnumbered objective",
+      "statement": "BCE + 0.10 centre CE + 0.20 style + 0.05 attention KL between two perturbed views.",
+      "targets": [
+        {
+          "file": "code/wall_attention/objective.py",
+          "symbol": "TrainingObjective",
+          "first": 30,
+          "last": 73
+        }
+      ],
+      "qualification": "Style BCE is an engineering choice. KL direction unspecified."
+    },
+    {
+      "id": "CTA-10",
+      "location": "§§4.4,4.6",
+      "statement": "AdamW and cosine, 80 epochs, batch 8, five seeds, five patient folds at A.",
+      "targets": [
+        {
+          "file": "code/wall_attention/training.py",
+          "symbol": "fit",
+          "first": 227,
+          "last": 257
+        },
+        {
+          "file": "code/wall_attention/volumes.py",
+          "symbol": "folds",
+          "first": 148,
+          "last": 159
+        }
+      ],
+      "qualification": "The primary schedule comes from section 4.4. The same patient partitions are used for all five seeds."
+    },
+    {
+      "id": "CTA-11",
+      "location": "§4.6 · Table 2",
+      "statement": "Pooled held-out sensitivity cut and frozen external and prospective testing.",
+      "targets": [
+        {
+          "file": "code/wall_attention/experiment.py",
+          "symbol": "cross_validate",
+          "first": 92,
+          "last": 141
+        },
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "lock_cut",
+          "first": 118,
+          "last": 124
+        }
+      ],
+      "qualification": "Highest observed cut attaining target. Seed chosen by pooled AUROC."
+    },
+    {
+      "id": "CTA-12",
+      "location": "§§2.2,4.6 · Fig. 3a,d",
+      "statement": "AUROC, Hanley–McNeil CI, paired bootstrap, concordance, Wilson intervals, burden and reclassification.",
+      "targets": [
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "discrimination",
+          "first": 66,
+          "last": 76
+        },
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "paired",
+          "first": 99,
+          "last": 104
+        },
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "concordance",
+          "first": 196,
+          "last": 214
+        },
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "operating",
+          "first": 154,
+          "last": 165
+        },
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "reclassification",
+          "first": 168,
+          "last": 193
+        }
+      ],
+      "qualification": "The analysis protocol specifies 1,000 bootstrap replicates."
+    },
+    {
+      "id": "CTA-13",
+      "location": "§§2.2,4.6 · Fig. 3b,c",
+      "statement": "Logistic slope and intercept, calibration-in-the-large, Brier, ten-bin ECE and binormal net benefit.",
+      "targets": [
+        {
+          "file": "code/wall_attention/calibration.py",
+          "symbol": "calibrate",
+          "first": 62,
+          "last": 86
+        },
+        {
+          "file": "code/wall_attention/calibration.py",
+          "symbol": "decision_curve",
+          "first": 121,
+          "last": 146
+        }
+      ],
+      "qualification": "Equal-variance model, offset intercept and free intercept retained."
+    },
+    {
+      "id": "CTA-14",
+      "location": "Table 2 · §4.6",
+      "statement": "Maximum diameter, eight-variable logistic model and combined score.",
+      "targets": [
+        {
+          "file": "code/wall_attention/cohorts.py",
+          "symbol": "comparators",
+          "first": 69,
+          "last": 97
+        }
+      ],
+      "qualification": "Unpenalised clinical comparator. Combined result limited to external evaluation."
+    },
+    {
+      "id": "CTA-15",
+      "location": "Table 3 · Fig. 4a",
+      "statement": "Global 3D transformer, hierarchical slice attention, 3D ResNet-50, radiomics with boosting.",
+      "targets": [
+        {
+          "file": "code/wall_attention/alternatives.py",
+          "symbol": "GlobalVolume",
+          "first": 24,
+          "last": 53
+        },
+        {
+          "file": "code/wall_attention/alternatives.py",
+          "symbol": "SliceHierarchy",
+          "first": 56,
+          "last": 92
+        },
+        {
+          "file": "code/wall_attention/alternatives.py",
+          "symbol": "ResidualVolume",
+          "first": 123,
+          "last": 143
+        },
+        {
+          "file": "code/wall_attention/radiomics.py",
+          "symbol": "describe",
+          "first": 103,
+          "last": 113
+        }
+      ],
+      "qualification": "Comparators specified by family only. See decisions for measured count discrepancies."
+    },
+    {
+      "id": "CTA-16",
+      "location": "Table 3 · Fig. 4a,d",
+      "statement": "Phase variants, singleton DG, leave-one-out, joint gain and interaction.",
+      "targets": [
+        {
+          "file": "code/wall_attention/settings.py",
+          "symbol": "load_plan",
+          "first": 143,
+          "last": 167
+        },
+        {
+          "file": "code/wall_attention/ablation.py",
+          "symbol": "contrast",
+          "first": 26,
+          "last": 49
+        }
+      ],
+      "qualification": "Paired input does not recover the published parameter reduction."
+    },
+    {
+      "id": "CTA-17",
+      "location": "Table 3 · Fig. 4b",
+      "statement": "Logistic site probe and proxy A-distance.",
+      "targets": [
+        {
+          "file": "code/wall_attention/ablation.py",
+          "symbol": "probe",
+          "first": 52,
+          "last": 75
+        }
+      ],
+      "qualification": "Probe trained only for retrospective analysis."
+    },
+    {
+      "id": "CTA-18",
+      "location": "Table 4 · Fig. 4c",
+      "statement": "Diameter, sex, thrombus, age, eGFR and likelihood-ratio interactions.",
+      "targets": [
+        {
+          "file": "code/wall_attention/cohorts.py",
+          "symbol": "subgroups",
+          "first": 135,
+          "last": 154
+        }
+      ],
+      "qualification": "Main text and table confidence limits conflict."
+    },
+    {
+      "id": "CTA-19",
+      "location": "§2.4",
+      "statement": "Three-arm crossover reader audit.",
+      "targets": [
+        {
+          "file": "code/wall_attention/ablation.py",
+          "symbol": "readers",
+          "first": 78,
+          "last": 109
+        }
+      ],
+      "qualification": "Reader pooling and interval construction unspecified."
+    },
+    {
+      "id": "CTA-20",
+      "location": "Table 5 · Figs. 1,5 · §4.7",
+      "statement": "Historical logs only. Review times, actions, missingness, missed events, rupture, TV and slope.",
+      "targets": [
+        {
+          "file": "code/wall_attention/monitor.py",
+          "symbol": "historical",
+          "first": 240,
+          "last": 272
+        }
+      ],
+      "qualification": "A summarised record or a coded historical timeline is required."
+    },
+    {
+      "id": "CTA-21",
+      "location": "§§4.1,4.6 · S4",
+      "statement": "External success, MCID, restricted endpoint and censoring.",
+      "targets": [
+        {
+          "file": "code/wall_attention/cohorts.py",
+          "symbol": "external_audit",
+          "first": 169,
+          "last": 193
+        }
+      ],
+      "qualification": "Only described sensitivity analyses implemented. S4 absent."
+    },
+    {
+      "id": "CTA-22",
+      "location": "§4.8 · Figs. 3–5",
+      "statement": "Plot data-derived curves, comparisons, historical audit.",
+      "targets": [
+        {
+          "file": "code/wall_attention/figures.py",
+          "symbol": "draw_primary",
+          "first": 67,
+          "last": 140
+        },
+        {
+          "file": "code/wall_attention/figures.py",
+          "symbol": "draw_variants",
+          "first": 143,
+          "last": 200
+        },
+        {
+          "file": "code/wall_attention/figures.py",
+          "symbol": "draw_history",
+          "first": 203,
+          "last": 251
+        }
+      ],
+      "qualification": "Plots use the saved cohort statistics and historical review records."
+    },
+    {
+      "id": "CTA-23",
+      "location": "§2.1 p.4 · §4.2",
+      "statement": "Resolve two blinded outcome votes and require adjudication when they conflict. Keep numeric consistency checks separate from image features.",
+      "targets": [
+        {
+          "file": "code/wall_attention/registry.py",
+          "symbol": "resolve",
+          "first": 205,
+          "last": 212
+        },
+        {
+          "file": "code/wall_attention/registry.py",
+          "symbol": "adjudicate",
+          "first": 229,
+          "last": 243
+        },
+        {
+          "file": "code/wall_attention/intake.py",
+          "symbol": "collect",
+          "first": 160,
+          "last": 199
+        }
+      ],
+      "qualification": "The adjudication route accepts two initial votes and a third vote for discordance."
+    },
+    {
+      "id": "CTA-24",
+      "location": "§4.2 p.15",
+      "statement": "Growth ≥5 mm by six calendar months or ≥10 mm by twelve. Include new crescent, disruption, projection ≥5 mm or haematoma. First event time and priority can differ.",
+      "targets": [
+        {
+          "file": "code/wall_attention/registry.py",
+          "symbol": "FollowUp",
+          "first": 136,
+          "last": 160
+        },
+        {
+          "file": "code/wall_attention/registry.py",
+          "symbol": "endpoint",
+          "first": 175,
+          "last": 202
+        },
+        {
+          "file": "code/wall_attention/cohorts.py",
+          "symbol": "time_analysis",
+          "first": 157,
+          "last": 166
+        }
+      ],
+      "qualification": "Calendar anniversaries define the growth windows. A qualifying event takes precedence over censoring on the same day."
+    },
+    {
+      "id": "CTA-25",
+      "location": "§4.3 p.15",
+      "statement": "Non-contrast, arterial and 70 s delayed channels. Thickness ≤1.25 mm. Resample x,y,z to 0.8,0.8,1 mm and crop to 96,96,64. Clip body histograms at 1 and 99 percent.",
+      "targets": [
+        {
+          "file": "code/wall_attention/geometry.py",
+          "symbol": "read_series",
+          "first": 58,
+          "last": 81
+        },
+        {
+          "file": "code/wall_attention/geometry.py",
+          "symbol": "clipped",
+          "first": 105,
+          "last": 117
+        },
+        {
+          "file": "code/wall_attention/geometry.py",
+          "symbol": "prepare",
+          "first": 212,
+          "last": 237
+        },
+        {
+          "file": "code/wall_attention/volumes.py",
+          "symbol": "load_crop",
+          "first": 162,
+          "last": 180
+        }
+      ],
+      "qualification": "Phase images must share a physical grid. The crop transform uses linear interpolation for intensity and nearest neighbours for masks."
+    },
+    {
+      "id": "CTA-26",
+      "location": "Fig. 2 p.5 · §4.4",
+      "statement": "Patch 4×4×2 into width 48. Grids 24×24×32, 12×12×16, 6×6×8, 3×3×4. Widths 48,96,192,384. Depths 2,2,6,2. Heads 3,6,6,12. Windows 4³ then 3×3×4 at stage 4.",
+      "targets": [
+        {
+          "file": "code/wall_attention/windows.py",
+          "symbol": "Merge",
+          "first": 135,
+          "last": 148
+        },
+        {
+          "file": "code/wall_attention/network.py",
+          "symbol": "WallEncoder",
+          "first": 55,
+          "last": 111
+        },
+        {
+          "file": "code/wall_attention/settings.py",
+          "symbol": "Scan",
+          "first": 16,
+          "last": 51
+        },
+        {
+          "file": "code/wall_attention/schematics.py",
+          "symbol": "draw_hierarchy",
+          "first": 173,
+          "last": 219
+        }
+      ],
+      "qualification": "Window padding and shift sizes are implementation choices."
+    },
+    {
+      "id": "CTA-27",
+      "location": "§4.4 pp.15–16 · Table 3",
+      "statement": "Independently count embedding, attention, feed-forward, bias, merge, pooling, discriminator and output parameters. Contrast local and dense score allocations.",
+      "targets": [
+        {
+          "file": "code/wall_attention/capacity.py",
+          "symbol": "expected_partitions",
+          "first": 38,
+          "last": 57
+        },
+        {
+          "file": "code/wall_attention/capacity.py",
+          "symbol": "measure_variant",
+          "first": 111,
+          "last": 138
+        },
+        {
+          "file": "code/wall_attention/capacity.py",
+          "symbol": "attention_work",
+          "first": 60,
+          "last": 85
+        }
+      ],
+      "qualification": "The parameter inventory uses an expansion factor of nine. Logical attention sizes exclude allocator and gradient storage."
+    },
+    {
+      "id": "CTA-28",
+      "location": "§§4.1,4.4 · ref.18",
+      "statement": "Wall-localisation substudy and patch rollout. No original region definitions or localisation statistics supplied.",
+      "targets": [
+        {
+          "file": "code/wall_attention/spatial.py",
+          "symbol": "expand_mass",
+          "first": 15,
+          "last": 25
+        },
+        {
+          "file": "code/wall_attention/spatial.py",
+          "symbol": "LocalizationAudit",
+          "first": 63,
+          "last": 101
+        },
+        {
+          "file": "code/wall_attention/segmentation.py",
+          "symbol": "localization",
+          "first": 41,
+          "last": 56
+        }
+      ],
+      "qualification": "Localisation requires an independent reference mask. Patch mass is divided equally among its voxels."
+    },
+    {
+      "id": "CTA-29",
+      "location": "§4.4 p.16",
+      "statement": "One A100 40 GB, AdamW lr 0.0001 and decay 0.05, cosine decay for 80 epochs, batch 8, seeds 11,23,37,53,71. No published precision or optimizer state files.",
+      "targets": [
+        {
+          "file": "code/wall_attention/training.py",
+          "symbol": "Session",
+          "first": 118,
+          "last": 224
+        },
+        {
+          "file": "code/wall_attention/training.py",
+          "symbol": "set_seed",
+          "first": 31,
+          "last": 36
+        },
+        {
+          "file": "code/wall_attention/training.py",
+          "symbol": "execution",
+          "first": 61,
+          "last": 81
+        },
+        {
+          "file": "code/wall_attention/training.py",
+          "symbol": "fit",
+          "first": 227,
+          "last": 257
+        }
+      ],
+      "qualification": "The default precision is FP32. The manuscript leaves the precision and optimiser details beyond the stated settings open."
+    },
+    {
+      "id": "CTA-30",
+      "location": "§4.6 p.16",
+      "statement": "Use patient-level stratification at A only. Freeze before external access, prohibit threshold drift, check split membership and repeated volumes.",
+      "targets": [
+        {
+          "file": "code/wall_attention/experiment.py",
+          "symbol": "freeze",
+          "first": 82,
+          "last": 89
+        },
+        {
+          "file": "code/wall_attention/experiment.py",
+          "symbol": "run_study",
+          "first": 213,
+          "last": 281
+        },
+        {
+          "file": "code/wall_attention/experiment.py",
+          "symbol": "validation_set",
+          "first": 164,
+          "last": 171
+        },
+        {
+          "file": "code/wall_attention/preflight.py",
+          "symbol": "inspect_study",
+          "first": 111,
+          "last": 139
+        }
+      ],
+      "qualification": "Site A supplies all optimisation records. Volume duplication can be checked separately before training."
+    },
+    {
+      "id": "CTA-31",
+      "location": "§2.2 · Table 2",
+      "statement": "Augment clinical variables with out-of-fold score logits and assess incremental discrimination on B.",
+      "targets": [
+        {
+          "file": "code/wall_attention/cohorts.py",
+          "symbol": "incremental_value",
+          "first": 100,
+          "last": 118
+        },
+        {
+          "file": "code/wall_attention/experiment.py",
+          "symbol": "record_evaluation",
+          "first": 174,
+          "last": 210
+        }
+      ],
+      "qualification": "The incremental model is fitted using Site A out-of-fold logits."
+    },
+    {
+      "id": "CTA-32",
+      "location": "§2.2 pp.5–6",
+      "statement": "External AUROC ≥0.80 and slope 0.85–1.15. Compare prospective with external discrimination. Minimum gain over diameter 0.05.",
+      "targets": [
+        {
+          "file": "code/wall_attention/cohorts.py",
+          "symbol": "external_audit",
+          "first": 169,
+          "last": 193
+        },
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "independent_difference",
+          "first": 107,
+          "last": 115
+        }
+      ],
+      "qualification": "These are study criteria. Evaluation requires labelled validation data."
+    },
+    {
+      "id": "CTA-33",
+      "location": "§4.6 · Table 2",
+      "statement": "Wilson limits for PPV, NPV, sensitivity, specificity, alert percentage, false alerts per 100. Include ties at the frozen cut.",
+      "targets": [
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "wilson",
+          "first": 36,
+          "last": 45
+        },
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "Counts",
+          "first": 128,
+          "last": 151
+        },
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "operating",
+          "first": 154,
+          "last": 165
+        },
+        {
+          "file": "code/wall_attention/measures.py",
+          "symbol": "lock_cut",
+          "first": 118,
+          "last": 124
+        }
+      ],
+      "qualification": "The threshold is the highest observed score that meets the sensitivity target."
+    },
+    {
+      "id": "CTA-34",
+      "location": "§4.6 · Figs. 3a,c",
+      "statement": "Equal-variance binormal operating curves and net benefit over 5–40 percent. The mapping from AUROC to risk threshold is unspecified.",
+      "targets": [
+        {
+          "file": "code/wall_attention/calibration.py",
+          "symbol": "binormal_roc",
+          "first": 113,
+          "last": 118
+        },
+        {
+          "file": "code/wall_attention/calibration.py",
+          "symbol": "decision_curve",
+          "first": 121,
+          "last": 146
+        }
+      ],
+      "qualification": "The implementation uses posterior odds at the empirical prevalence."
+    },
+    {
+      "id": "CTA-35",
+      "location": "§4.7 p.17",
+      "statement": "First review within 24 or 72 h. First recorded action within 7 days. Safety includes 30-day rupture among alerts. Track monthly TV ≥0.150 or slope <0.80 over 15 months.",
+      "targets": [
+        {
+          "file": "code/wall_attention/timeline.py",
+          "symbol": "timeline",
+          "first": 78,
+          "last": 132
+        },
+        {
+          "file": "code/wall_attention/monitor.py",
+          "symbol": "workload",
+          "first": 134,
+          "last": 150
+        },
+        {
+          "file": "code/wall_attention/monitor.py",
+          "symbol": "safety",
+          "first": 153,
+          "last": 178
+        },
+        {
+          "file": "code/wall_attention/monitor.py",
+          "symbol": "drift",
+          "first": 193,
+          "last": 237
+        }
+      ],
+      "qualification": "Monthly proportions use ten fixed probability bins. Slope estimates require observed outcomes."
+    },
+    {
+      "id": "CTA-36",
+      "location": "§4.8 p.17",
+      "statement": "Ensemble variance and conformal uncertainty do not change the threshold. No shift ratios were supplied.",
+      "targets": [
+        {
+          "file": "code/wall_attention/ablation.py",
+          "symbol": "weighted_sets",
+          "first": 130,
+          "last": 162
+        },
+        {
+          "file": "code/wall_attention/ablation.py",
+          "symbol": "ensemble_uncertainty",
+          "first": 112,
+          "last": 127
+        }
+      ],
+      "qualification": "The optional weighted analysis accepts externally supplied ratios. The main study uses equal weights."
+    },
+    {
+      "id": "CTA-37",
+      "location": "§4.8 p.17 · p.18",
+      "statement": "Data-derived table export, cohort flow and independent numerical reconciliation against held labels and scores.",
+      "targets": [
+        {
+          "file": "code/wall_attention/tabulate.py",
+          "symbol": "tables",
+          "first": 194,
+          "last": 214
+        },
+        {
+          "file": "code/wall_attention/schematics.py",
+          "symbol": "draw_flow",
+          "first": 87,
+          "last": 166
+        },
+        {
+          "file": "code/wall_attention/audit.py",
+          "symbol": "reconcile",
+          "first": 174,
+          "last": 187
+        },
+        {
+          "file": "code/wall_attention/audit.py",
+          "symbol": "check_risk",
+          "first": 64,
+          "last": 91
+        }
+      ],
+      "qualification": "Reconciliation requires saved labels and scores for each evaluated cohort."
+    },
+    {
+      "id": "CTA-38",
+      "location": "Data Availability p.17 · §§4.1–4.2",
+      "statement": "Link de-identified CTA features to final adjudications by study and exam codes. Keep table-only intake separate from volumetric learning.",
+      "targets": [
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "keyed_table",
+          "first": 34,
+          "last": 52
+        },
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "import_export",
+          "first": 291,
+          "last": 349
+        },
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "validate_outcome",
+          "first": 135,
+          "last": 142
+        },
+        {
+          "file": "code/wall_attention/volumes.py",
+          "symbol": "Participant",
+          "first": 36,
+          "last": 112
+        }
+      ],
+      "qualification": "The exact file schema and individual data were not supplied. CSV names and field conventions are engineering choices."
+    },
+    {
+      "id": "CTA-39",
+      "location": "§§2.1,4.1 · Tables 1 and 5",
+      "statement": "Retrospective A for training and B for validation, 2016–2023. Prospective surveillance at both centres from March 2024 through May 2025. Select one index exam per patient and retain the screening denominator.",
+      "targets": [
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "select_indices",
+          "first": 94,
+          "last": 132
+        },
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "screening",
+          "first": 170,
+          "last": 181
+        },
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "screening_counts",
+          "first": 184,
+          "last": 198
+        },
+        {
+          "file": "code/wall_attention/registry.py",
+          "symbol": "study_month",
+          "first": 17,
+          "last": 21
+        }
+      ],
+      "qualification": "For entirely unscored patients the first screened examination supplies the exclusion reason. No cases are added to reach published totals."
+    },
+    {
+      "id": "CTA-40",
+      "location": "Table 1 p.4 · §2.1 p.4 · Table 5 p.11",
+      "statement": "Compare baseline characteristics, mutually exclusive events, per-site screening and missingness against the reported cohort margins.",
+      "targets": [
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "compare_publication",
+          "first": 228,
+          "last": 249
+        },
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "summary_counts",
+          "first": 214,
+          "last": 225
+        },
+        {
+          "file": "code/wall_attention/cohorts.py",
+          "symbol": "baseline",
+          "first": 35,
+          "last": 58
+        }
+      ],
+      "qualification": "The 71 values in code/protocol/reported_cohorts.json include three arithmetic residuals for new signs. Counts are read only for comparison."
+    },
+    {
+      "id": "CTA-41",
+      "location": "§4.3 p.15 · Fig. 2",
+      "statement": "Preserve separate non-contrast, arterial and delayed channels. Validate physical grid alignment, masks and record identity before cropping or training.",
+      "targets": [
+        {
+          "file": "code/wall_attention/image_files.py",
+          "symbol": "canonical_volume",
+          "first": 15,
+          "last": 41
+        },
+        {
+          "file": "code/wall_attention/image_files.py",
+          "symbol": "acquisition",
+          "first": 44,
+          "last": 101
+        },
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "write_crops",
+          "first": 252,
+          "last": 288
+        },
+        {
+          "file": "code/wall_attention/geometry.py",
+          "symbol": "clipped",
+          "first": 105,
+          "last": 117
+        }
+      ],
+      "qualification": "The input interface accepts NIfTI and NPZ. The consortium file layout is unspecified."
+    },
+    {
+      "id": "CTA-42",
+      "location": "§4.7 · Table 5",
+      "statement": "Reconcile historical workflow records with the patient roster, site, surveillance exam count, endpoint and exclusion status.",
+      "targets": [
+        {
+          "file": "code/wall_attention/consortium.py",
+          "symbol": "match_logs",
+          "first": 201,
+          "last": 211
+        },
+        {
+          "file": "code/wall_attention/monitor.py",
+          "symbol": "read_encounters",
+          "first": 103,
+          "last": 108
+        }
+      ],
+      "qualification": "Linkage requires historical records covering the prospective roster."
+    }
+  ]
+}

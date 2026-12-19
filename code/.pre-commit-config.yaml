@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check
+        name: Check analysis sources
+        entry: ruff check
+        language: system
+        types: [python]
+      - id: types
+        name: Check model and study interfaces
+        entry: mypy --strict wall_attention
+        language: system
+        pass_filenames: false
+        types: [python]

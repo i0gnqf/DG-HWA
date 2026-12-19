@@ -1,0 +1,986 @@
+{
+  "arterial": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12816981,
+    "partitions": {
+      "centre": 37154,
+      "classifier": 385,
+      "embed": 1584,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12816981,
+    "weight_bytes": 51267924,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 241394688,
+      "encoder_passes_per_update": 3,
+      "input_float32_bytes": 18874368,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "centre_only": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12820053,
+    "partitions": {
+      "centre": 37154,
+      "classifier": 385,
+      "embed": 4656,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12820053,
+    "weight_bytes": 51280212,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 80464896,
+      "encoder_passes_per_update": 1,
+      "input_float32_bytes": 56623104,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "consistency_only": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12782899,
+    "partitions": {
+      "classifier": 385,
+      "embed": 4656,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12782899,
+    "weight_bytes": 51131596,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 241394688,
+      "encoder_passes_per_update": 3,
+      "input_float32_bytes": 56623104,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "global_volume": {
+    "buffer_bytes": 0,
+    "model": "global",
+    "neural_parameters": 32902145,
+    "partitions": {
+      "blocks": 31523840,
+      "norm": 1024,
+      "position": 589824,
+      "project": 786944,
+      "score": 513
+    },
+    "trainable": 32902145,
+    "weight_bytes": 131608580
+  },
+  "native": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12816981,
+    "partitions": {
+      "centre": 37154,
+      "classifier": 385,
+      "embed": 1584,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12816981,
+    "weight_bytes": 51267924,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 241394688,
+      "encoder_passes_per_update": 3,
+      "input_float32_bytes": 18874368,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "no_dg": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12782899,
+    "partitions": {
+      "classifier": 385,
+      "embed": 4656,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12782899,
+    "weight_bytes": 51131596,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 80464896,
+      "encoder_passes_per_update": 1,
+      "input_float32_bytes": 56623104,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "paired": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12818517,
+    "partitions": {
+      "centre": 37154,
+      "classifier": 385,
+      "embed": 3120,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12818517,
+    "weight_bytes": 51274068,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 241394688,
+      "encoder_passes_per_update": 3,
+      "input_float32_bytes": 37748736,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "radiomics": {
+    "model": "trees",
+    "neural_parameters": null
+  },
+  "resnet50": {
+    "buffer_bytes": 212904,
+    "model": "residual",
+    "neural_parameters": 46201025,
+    "partitions": {
+      "extract": 46198976,
+      "score": 2049
+    },
+    "trainable": 46201025,
+    "weight_bytes": 184804100
+  },
+  "slice_hierarchy": {
+    "buffer_bytes": 79250,
+    "model": "slice",
+    "neural_parameters": 9129919,
+    "partitions": {
+      "embed": 2352,
+      "levels": 9052302,
+      "pool": 74880,
+      "score": 385
+    },
+    "trainable": 9129919,
+    "weight_bytes": 36519676
+  },
+  "style_only": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12782899,
+    "partitions": {
+      "classifier": 385,
+      "embed": 4656,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12782899,
+    "weight_bytes": 51131596,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 241394688,
+      "encoder_passes_per_update": 3,
+      "input_float32_bytes": 56623104,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "triphasic": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12820053,
+    "partitions": {
+      "centre": 37154,
+      "classifier": 385,
+      "embed": 4656,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12820053,
+    "weight_bytes": 51280212,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 241394688,
+      "encoder_passes_per_update": 3,
+      "input_float32_bytes": 56623104,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "without_centre": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12782899,
+    "partitions": {
+      "classifier": 385,
+      "embed": 4656,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12782899,
+    "weight_bytes": 51131596,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 241394688,
+      "encoder_passes_per_update": 3,
+      "input_float32_bytes": 56623104,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "without_consistency": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12820053,
+    "partitions": {
+      "centre": 37154,
+      "classifier": 385,
+      "embed": 4656,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12820053,
+    "weight_bytes": 51280212,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 241394688,
+      "encoder_passes_per_update": 3,
+      "input_float32_bytes": 56623104,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  },
+  "without_style": {
+    "buffer_bytes": 3904928,
+    "model": "wall",
+    "neural_parameters": 12820053,
+    "partitions": {
+      "centre": 37154,
+      "classifier": 385,
+      "embed": 4656,
+      "mergers.0": 37632,
+      "mergers.1": 148992,
+      "mergers.2": 592896,
+      "pool": 74880,
+      "stages.0": 105162,
+      "stages.1": 413076,
+      "stages.2": 4899132,
+      "stages.3": 6506088
+    },
+    "trainable": 12820053,
+    "weight_bytes": 51280212,
+    "weight_count_check": "PASS",
+    "work": {
+      "attention_score_elements_across_views": 241394688,
+      "encoder_passes_per_update": 3,
+      "input_float32_bytes": 56623104,
+      "local_batch": 8,
+      "patch_embedding_bytes_per_view": 28311552,
+      "stages": [
+        {
+          "allocated_local_scores_per_pass": 7077888,
+          "dense_scores_at_same_resolution": 2038431744,
+          "grid": [
+            24,
+            24,
+            32
+          ],
+          "level": 1,
+          "padded_tokens": 0,
+          "relative_allocation": 0.003472222222222222,
+          "tokens": 18432,
+          "windows": 288
+        },
+        {
+          "allocated_local_scores_per_pass": 1769472,
+          "dense_scores_at_same_resolution": 63700992,
+          "grid": [
+            12,
+            12,
+            16
+          ],
+          "level": 2,
+          "padded_tokens": 0,
+          "relative_allocation": 0.027777777777777776,
+          "tokens": 2304,
+          "windows": 36
+        },
+        {
+          "allocated_local_scores_per_pass": 1179648,
+          "dense_scores_at_same_resolution": 2985984,
+          "grid": [
+            6,
+            6,
+            8
+          ],
+          "level": 3,
+          "padded_tokens": 224,
+          "relative_allocation": 0.3950617283950617,
+          "tokens": 288,
+          "windows": 8
+        },
+        {
+          "allocated_local_scores_per_pass": 31104,
+          "dense_scores_at_same_resolution": 31104,
+          "grid": [
+            3,
+            3,
+            4
+          ],
+          "level": 4,
+          "padded_tokens": 0,
+          "relative_allocation": 1.0,
+          "tokens": 36,
+          "windows": 1
+        }
+      ]
+    }
+  }
+}
